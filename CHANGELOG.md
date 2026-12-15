@@ -3,6 +3,19 @@
 All notable changes to `dsh-cua-driver` are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.1.3] - 2026-12-15
+
+### Changed
+
+- Vendored driver updated **cua-driver 0.55.0 → 0.76.3** (trycua/cua, `vendor/cua-driver-rs-0.76.3-windows-x86_64/`), spanning 57 upstream releases:
+  - tool surface 62 → 63: new `cua_set_agent_cursor_badge` (0.63.0, hide/rename the cursor's session label); no tools removed
+  - new parameter: actions take `ui_tree_revision` and refuse on a stale one (0.61.0); `type_text` gains `literal` (0.72.0); `browser_download` gains `timeout_ms` (0.72.0); `get_browser_state` gains screenshot compression / screenshot-only mode / `screenshot_clip` crop (0.73.0); `mcp --text-only` launch flag (0.70.0) for text-only models
+  - Windows fixes relevant to this plugin: prompt acceptance + refusal classification on Windows (#8819), background element keys posted to the exact control HWND (#7951), Windows daemon connection drain on shutdown (#8426), pointer injection measured from the virtual desktop origin (#9041), `type_text` waits out a slow focused-document probe (#9081) and no longer retypes replaced selections (#9087), fullscreen Direct3D windows captured via DXGI Desktop Duplication (#9089), toggle/selection state shown in the Windows Markdown tree (#9055)
+- `index.js`: known vendor path now points at the 0.76.3 kit (version-folder fallback still applies); `CLIENT_VERSION` bumped to 0.1.3
+- `engines.node` raised `>=24.9` → `>=24.22.3` to match DSH v0.2.3-alpha.1's Node requirement (packaged Desktop bundles its own runtime — 24.22.3 — so this only affects npm-install-from-source layouts)
+- README / patch comments: driver version and tool-count references updated; agent-cursor line gains `badge`
+- Compatibility: plugin source verified against DSH 0.3.0-rc.2 (defineTool / ctx.tools.register / ctx.skills.register + resourceBase / attachments.saveImage / llm.resolveModelInfo all unchanged; no code adaptation needed)
+
 ## [0.1.2] - 2026-11-21
 
 ### Changed
